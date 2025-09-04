@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>贪吃蛇游戏</h1>
+            <div class="game-info">
+                <div class="score-container">
+                    <div class="score">分数: <span id="score">0</span></div>
+                    <div class="high-score">最高分: <span id="high-score">0</span></div>
+                </div>
+                
+                <div class="speed-control">
+                    <label for="speedRange">游戏速度 [1-5键]</label>
+                    <input type="range" id="speedRange" min="1" max="5" value="3">
+                    <div class="speed-labels">
+                        <span>慢</span>
+                        <span>快</span>
+                    </div>
+                    <div id="currentSpeed">速度: 中等</div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-container">
+                <canvas id="gameCanvas"></canvas>
+                
+                <div id="gameOver" class="overlay">
+                    <div class="overlay-content">
+                        <h2>游戏结束</h2>
+                        <p>你的分数: <span id="final-score">0</span></p>
+                        <button id="restart-button">重新开始</button>
+                    </div>
+                </div>
+                
+                <div id="startScreen" class="overlay">
+                    <div class="overlay-content">
+                        <h2>开始游戏</h2>
+                        <p>按 Enter 键开始游戏</p>
+                        <button id="start-button">开始</button>
+                    </div>
+                </div>
+                
+                <div id="pauseScreen" class="overlay">
+                    <div class="overlay-content">
+                        <h2>游戏暂停</h2>
+                        <p>按空格键继续游戏</p>
+                        <button id="resume-button">继续</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <div class="control-section">
+                    <h3>键盘控制</h3>
+                    <ul>
+                        <li>WASD / 方向键: 移动</li>
+                        <li>空格 / ESC: 暂停</li>
+                        <li>Enter: 开始游戏</li>
+                        <li>R: 重新开始</li>
+                        <li>1-5: 调整速度</li>
+                    </ul>
+                </div>
+                
+                <div class="control-section">
+                    <h3>触摸控制</h3>
+                    <p>滑动屏幕或点击按钮控制</p>
+                </div>
+            </div>
+            
+            <div class="mobile-controls">
+                <button class="control-btn" id="up">↑</button>
+                <div class="control-row">
+                    <button class="control-btn" id="left">←</button>
+                    <button class="control-btn" id="down">↓</button>
+                    <button class="control-btn" id="right">→</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>贪吃蛇游戏 © 2023</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
